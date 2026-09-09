@@ -1,0 +1,217 @@
+{
+  "users": [
+    [
+      1,
+      {
+        "id": 1,
+        "username": "admin",
+        "password_hash": "66380f6a0fbfa642470b3c42658b7fe9f819b6bce10182647e711a517134de62",
+        "salt": "3b516ef2bb3e6eaea9a94649a8dc18a4",
+        "role": "ADMIN",
+        "active": true,
+        "created_at": "2026-09-08T12:21:33.213Z",
+        "updated_at": "2026-09-08T12:21:33.214Z"
+      }
+    ]
+  ],
+  "cityAuthorities": [],
+  "areas": [],
+  "landParcels": [],
+  "clients": [],
+  "jobFiles": [],
+  "employees": [],
+  "categories": [
+    [
+      1,
+      {
+        "id": 1,
+        "name": "مبيعات",
+        "type": "income",
+        "notes": "إيرادات المبيعات والمنتجات",
+        "created_at": "2026-09-08T12:21:33.214Z"
+      }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "name": "خدمات",
+        "type": "income",
+        "notes": "إيرادات أجور الخدمات والاستشارات",
+        "created_at": "2026-09-08T12:21:33.214Z"
+      }
+    ],
+    [
+      3,
+      {
+        "id": 3,
+        "name": "إيرادات أخرى",
+        "type": "income",
+        "notes": "إيرادات متفرقة أو غير عادية",
+        "created_at": "2026-09-08T12:21:33.214Z"
+      }
+    ],
+    [
+      4,
+      {
+        "id": 4,
+        "name": "رواتب",
+        "type": "expense",
+        "notes": "رواتب وأجور الموظفين والمكافآت",
+        "created_at": "2026-09-08T12:21:33.214Z"
+      }
+    ],
+    [
+      5,
+      {
+        "id": 5,
+        "name": "إيجارات",
+        "type": "expense",
+        "notes": "إيجارات مقرات العمل والمخازن",
+        "created_at": "2026-09-08T12:21:33.214Z"
+      }
+    ],
+    [
+      6,
+      {
+        "id": 6,
+        "name": "مصروفات تشغيل",
+        "type": "expense",
+        "notes": "تكاليف ومصروفات التشغيل المباشرة",
+        "created_at": "2026-09-08T12:21:33.214Z"
+      }
+    ],
+    [
+      7,
+      {
+        "id": 7,
+        "name": "مصروفات أخرى",
+        "type": "expense",
+        "notes": "مصروفات ونثريات متفرقة",
+        "created_at": "2026-09-08T12:21:33.214Z"
+      }
+    ]
+  ],
+  "incomes": [
+    [
+      1,
+      {
+        "id": 1,
+        "operation_number": "REC-000001",
+        "date": "2026-09-08",
+        "amount": 5000,
+        "vat_rate": 0.14,
+        "vat_amount": 700,
+        "net_amount": 5700,
+        "category_id": 1,
+        "user_id": 1,
+        "job_file_id": 1,
+        "statement": "دفعة استشارات هندسية",
+        "created_at": "2026-09-08T12:21:36.912Z"
+      }
+    ]
+  ],
+  "expenses": [
+    [
+      1,
+      {
+        "id": 1,
+        "operation_number": "PAY-000001",
+        "date": "2026-09-08",
+        "amount": 1200,
+        "vat_rate": 0.14,
+        "vat_amount": 168,
+        "net_amount": 1368,
+        "category_id": 4,
+        "user_id": 1,
+        "job_file_id": 1,
+        "is_advance": false,
+        "statement": "مصاريف نقل ومعاينة",
+        "created_at": "2026-09-08T12:21:36.918Z"
+      }
+    ]
+  ],
+  "settings": [
+    [
+      "company_profile",
+      {
+        "key": "company_profile",
+        "value": {
+          "companyName": "شركة بيت الخبرة للتصميمات الهندسية",
+          "headerTitle": "وحدة التمويل والمكافآت والتحصيل",
+          "logoPath": "/images/logo.jpg",
+          "taxNumber": "300000000000003"
+        },
+        "updated_at": "2026-09-08T12:21:33.214Z"
+      }
+    ],
+    [
+      "financial_closing",
+      {
+        "key": "financial_closing",
+        "value": {
+          "lastClosedDate": null,
+          "closings": []
+        },
+        "updated_at": "2026-09-08T12:21:33.214Z"
+      }
+    ]
+  ],
+  "auditLogs": [
+    [
+      1,
+      {
+        "id": 1,
+        "user_id": 1,
+        "username": "admin",
+        "action": "LOGIN",
+        "entity": "auth",
+        "details": {
+          "ip": "127.0.0.1"
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-08T12:21:36.890Z"
+      }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "user_id": 1,
+        "username": "admin",
+        "action": "CREATE_INCOME",
+        "entity": "incomes",
+        "details": {
+          "method": "POST",
+          "url": "/api/v1/incomes",
+          "params": {},
+          "query": {},
+          "body": {
+            "operation_number": "REC-000001",
+            "date": "2026-09-08",
+            "amount": 5000,
+            "vat_rate": 0.14,
+            "category_id": 1,
+            "job_file_id": 1,
+            "statement": "دفعة استشارات هندسية"
+          }
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-08T12:21:36.912Z"
+      }
+    ]
+  ],
+  "sequences": {
+    "users": 2,
+    "cityAuthorities": 1,
+    "areas": 1,
+    "landParcels": 1,
+    "clients": 1,
+    "jobFiles": 1,
+    "employees": 1,
+    "categories": 8,
+    "incomes": 2,
+    "expenses": 2,
+    "auditLogs": 3
+  }
+}

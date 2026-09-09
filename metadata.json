@@ -1,0 +1,8 @@
+{
+  "name": "Treasury Management System V1.1.0 Stable",
+  "description": "برنامج إدارة الخزينة للعمل بدون إنترنت (Offline) - الإصدار V1.1.0 Stable - المبرمج: أ/ محمد عدلي",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

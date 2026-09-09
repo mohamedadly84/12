@@ -1,0 +1,1509 @@
+/**
+ * ============================================================================
+ * اسم المشروع: برنامج إدارة الخزينة (Treasury Management System)
+ * الإصدار: V1.0.0
+ * المبرمج: أ/ محمد عدلي
+ * الملف: css/style.css
+ * 
+ * مسؤولية الملف:
+ * --------------
+ * الملف الرئيسي لتنسيقات التطبيق. يقوم باستدعاء التنسيقات والألوان،
+ * ويتضمن تنسيقات الهيكل الرئيسي (Layout)، الهيدر، شاشة تسجيل الدخول،
+ * وتخطيط لوحة التحكم (Dashboard View) والقائمة الجانبية (Sidebar)
+ * وبطاقات الإحصائيات مع دعم الكامل للوضعين الفاتح والداكن وRTL والشاشات المختلفة.
+ * ============================================================================
+ */
+
+@import url('./variables.css');
+@import url('./reset.css');
+
+/* -------------------------------------------------------------------------- */
+/* الهيكل العام - Main App Layout                                            */
+/* -------------------------------------------------------------------------- */
+
+body {
+  background-color: var(--color-bg-main);
+  color: var(--text-main);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* -------------------------------------------------------------------------- */
+/* الشريط العلوي - Main Header                                               */
+/* -------------------------------------------------------------------------- */
+
+.app-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-sm) var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.app-logo-icon {
+  width: 48px;
+  height: 48px;
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: 2px;
+}
+
+.app-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: calc(var(--radius-md) - 2px);
+}
+
+.app-title-group h1 {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.app-title-group p {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.app-meta-badge {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: var(--spacing-2xs) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+}
+
+.theme-toggle-btn {
+  background-color: var(--color-surface);
+  color: var(--text-main);
+  border: 1px solid var(--color-border);
+  padding: var(--spacing-2xs) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: var(--transition-fast);
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-logout {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: var(--spacing-2xs) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: var(--transition-fast);
+}
+
+.btn-logout:hover {
+  background-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+[data-theme="dark"] .btn-logout {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+  border-color: #991b1b;
+}
+
+[data-theme="dark"] .btn-logout:hover {
+  background-color: #991b1b;
+  color: #ffffff;
+}
+
+/* زر إظهار القائمة الجانبية للشاشات الصغيرة */
+.mobile-nav-toggle {
+  display: none;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* إدارة عرض الشاشات (View Switcher)                                          */
+/* -------------------------------------------------------------------------- */
+
+.view-section {
+  display: none;
+  width: 100%;
+}
+
+.view-section.active-view {
+  display: block;
+}
+
+/* -------------------------------------------------------------------------- */
+/* محتوى تسجيل الدخول - Phase 2 Login View                                    */
+/* -------------------------------------------------------------------------- */
+
+.login-view-container {
+  padding: var(--spacing-xl);
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-md) 0;
+}
+
+.login-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 440px;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.login-icon-box {
+  width: 80px;
+  height: 80px;
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-md) auto;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: 4px;
+  overflow: hidden;
+}
+
+.login-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: calc(var(--radius-lg) - 4px);
+}
+
+.login-header h2 {
+  font-size: var(--font-size-2xl);
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-bottom: var(--spacing-2xs);
+}
+
+.login-header p {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: var(--spacing-xs);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: var(--font-size-md);
+  color: var(--text-main);
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: var(--transition-fast);
+  font-family: inherit;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+  background-color: var(--color-surface);
+}
+
+[data-theme="dark"] .form-input:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.toggle-password-btn {
+  position: absolute;
+  left: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.toggle-password-btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--text-white);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.alert-box {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  display: none;
+  align-items: center;
+  gap: var(--spacing-xs);
+  line-height: 1.4;
+}
+
+.alert-box.show {
+  display: flex;
+}
+
+.alert-success {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+[data-theme="dark"] .alert-success {
+  background-color: #14532d;
+  color: #86efac;
+  border-color: #15803d;
+}
+
+.alert-danger {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+[data-theme="dark"] .alert-danger {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+  border-color: #991b1b;
+}
+
+.alert-info {
+  background-color: #e0f2fe;
+  color: #075985;
+  border: 1px solid #bae6fd;
+}
+
+[data-theme="dark"] .alert-info {
+  background-color: #0c4a6e;
+  color: #7dd3fc;
+  border-color: #0284c7;
+}
+
+/* -------------------------------------------------------------------------- */
+/* تخطيط لوحة التحكم (Phase 3 Dashboard Layout)                                */
+/* -------------------------------------------------------------------------- */
+
+.dashboard-layout {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: calc(100vh - 120px);
+}
+
+/* القائمة الجانبية - Sidebar */
+.app-sidebar {
+  width: 260px;
+  background-color: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg) var(--spacing-md);
+  transition: var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.sidebar-title {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-md);
+  padding: 0 var(--spacing-xs);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 0.75rem var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-main);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: right;
+  transition: var(--transition-fast);
+  font-family: inherit;
+}
+
+.nav-item-btn:hover {
+  background-color: var(--color-bg-main);
+  color: var(--color-primary);
+}
+
+.nav-item-btn.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+  font-weight: 700;
+}
+
+.nav-icon {
+  font-size: 1.1rem;
+  width: 24px;
+  display: inline-block;
+  text-align: center;
+}
+
+/* منطقة المحتوى الخاصة بـ Dashboard */
+.dashboard-main-content {
+  flex: 1;
+  padding: var(--spacing-xl);
+  background-color: var(--color-bg-main);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  overflow-x: hidden;
+}
+
+.dashboard-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--spacing-md);
+}
+
+.dashboard-page-title h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 0 0 var(--spacing-2xs) 0;
+}
+
+.dashboard-page-title p {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* شبكة بطاقات الإحصائيات (Cards Grid) */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.metric-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  transition: var(--transition-normal);
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.metric-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.icon-income {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+[data-theme="dark"] .icon-income {
+  background-color: #14532d;
+  color: #86efac;
+}
+
+.icon-expense {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+[data-theme="dark"] .icon-expense {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.icon-balance {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+[data-theme="dark"] .icon-balance {
+  background-color: #0c4a6e;
+  color: #7dd3fc;
+}
+
+.icon-count {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+}
+
+[data-theme="dark"] .icon-count {
+  background-color: #581c87;
+  color: #e9d5ff;
+}
+
+.metric-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-2xs);
+}
+
+.metric-value {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+/* إشعار الرسائل العائم (Toast / Notification) */
+.toast-notification {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  color: var(--text-main);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transform: translateY(100px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.toast-notification.show {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* -------------------------------------------------------------------------- */
+/* بطاقات تقرير الحالة والمعمارية - Status Card                               */
+/* -------------------------------------------------------------------------- */
+
+.status-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.status-title {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: var(--spacing-2xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+}
+
+.structure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.structure-box {
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+}
+
+.structure-box h3 {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--color-border);
+  padding-bottom: var(--spacing-2xs);
+  font-weight: 700;
+}
+
+.file-list {
+  margin-top: var(--spacing-xs);
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-2xs);
+  font-size: var(--font-size-xs);
+}
+
+.file-status {
+  font-size: var(--font-size-xs);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------- */
+/* التذييل - Footer                                                           */
+/* -------------------------------------------------------------------------- */
+
+.app-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-md) var(--spacing-xl);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.developer-tag {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* -------------------------------------------------------------------------- */
+/* جداول البيانات والأزرار والنوافذ المنبثقة (Tables, Action Buttons & Modals) */
+/* -------------------------------------------------------------------------- */
+
+.income-action-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.btn-add-income {
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-add-income:hover {
+  background-color: #15803d;
+  box-shadow: var(--shadow-md);
+}
+
+/* حاوية الجدول التجاوبية */
+.table-responsive-wrapper {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  width: 100%;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: var(--font-size-sm);
+}
+
+.data-table th {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 700;
+  padding: var(--spacing-md);
+  border-bottom: 2px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-bg-main);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.badge-op-number {
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+.badge-category {
+  display: inline-block;
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  color: var(--text-main);
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.amount-income {
+  font-weight: 800;
+  color: #16a34a;
+  font-size: var(--font-size-md);
+}
+
+[data-theme="dark"] .amount-income {
+  color: #4ade80;
+}
+
+.amount-expense {
+  font-weight: 800;
+  color: #dc2626;
+  font-size: var(--font-size-md);
+}
+
+[data-theme="dark"] .amount-expense {
+  color: #fca5a5;
+}
+
+.badge-op-expense {
+  color: #dc2626;
+  background-color: #fee2e2;
+}
+
+[data-theme="dark"] .badge-op-expense {
+  color: #fca5a5;
+  background-color: #7f1d1d;
+}
+
+.btn-add-expense {
+  background-color: #dc2626;
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  padding: 0.75rem var(--spacing-lg);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+}
+
+.btn-add-expense:hover {
+  background-color: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* -------------------------------------------------------------------------- */
+/* تبويبات التصنيفات - Category Management Tabs (Phase 6)                     */
+/* -------------------------------------------------------------------------- */
+
+.category-tabs-header {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 2px;
+}
+
+.category-tab-btn {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-bottom: none;
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0.75rem var(--spacing-xl);
+  cursor: pointer;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  transition: var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  position: relative;
+  top: 2px;
+}
+
+.category-tab-btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.category-tab-btn.active {
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  border-bottom: 3px solid var(--color-primary);
+  font-weight: 800;
+}
+
+.category-tab-btn.tab-income.active {
+  color: #16a34a;
+  border-bottom-color: #16a34a;
+}
+
+[data-theme="dark"] .category-tab-btn.tab-income.active {
+  color: #4ade80;
+  border-bottom-color: #4ade80;
+}
+
+.category-tab-btn.tab-expense.active {
+  color: #dc2626;
+  border-bottom-color: #dc2626;
+}
+
+[data-theme="dark"] .category-tab-btn.tab-expense.active {
+  color: #fca5a5;
+  border-bottom-color: #fca5a5;
+}
+
+.btn-edit-category {
+  background-color: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.btn-edit-category:hover {
+  background-color: #fde047;
+  color: #854d0e;
+}
+
+[data-theme="dark"] .btn-edit-category {
+  background-color: #78350f;
+  color: #fef08a;
+  border-color: #a16207;
+}
+
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  white-space: nowrap;
+}
+
+.btn-action {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--transition-fast);
+}
+
+.btn-edit {
+  background-color: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.btn-edit:hover {
+  background-color: #fde047;
+  color: #854d0e;
+}
+
+[data-theme="dark"] .btn-edit {
+  background-color: #78350f;
+  color: #fef08a;
+  border-color: #92400e;
+}
+
+[data-theme="dark"] .btn-edit:hover {
+  background-color: #92400e;
+}
+
+.btn-delete {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.btn-delete:hover {
+  background-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+[data-theme="dark"] .btn-delete {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+  border-color: #991b1b;
+}
+
+[data-theme="dark"] .btn-delete:hover {
+  background-color: #991b1b;
+  color: #ffffff;
+}
+
+.empty-table-box {
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-table-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-sm);
+  opacity: 0.7;
+}
+
+/* النوافذ المنبثقة - Modal Overlays */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+}
+
+.modal-overlay.show,
+.modal-overlay.active,
+.modal-overlay.active-modal {
+  display: flex;
+}
+
+#print-preview-modal {
+  z-index: 1100;
+}
+
+.modal-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: var(--font-size-md);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: var(--spacing-2xs);
+  border-radius: var(--radius-sm);
+  line-height: 1;
+  transition: var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  color: var(--color-danger);
+  background-color: var(--color-bg-main);
+}
+
+.modal-body {
+  padding: var(--spacing-lg);
+}
+
+.modal-footer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  background-color: var(--color-bg-main);
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 576px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-secondary {
+  background-color: var(--color-bg-main);
+  color: var(--text-main);
+  border: 1px solid var(--color-border);
+  padding: 0.75rem var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-border);
+}
+
+.btn-danger-confirm {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-danger-confirm:hover {
+  background-color: #b91c1c;
+}
+
+/* -------------------------------------------------------------------------- */
+/* أنماط شاشة كشف الحساب - Statement of Account Styles (Phase 7)               */
+/* -------------------------------------------------------------------------- */
+
+.statement-filter-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.statement-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.statement-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  padding-top: var(--spacing-xs);
+  border-top: 1px solid var(--color-border);
+}
+
+.statement-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  transition: var(--transition-fast);
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.summary-card-title {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.summary-card-value {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.summary-card.card-income {
+  border-right: 4px solid #16a34a;
+}
+
+.summary-card.card-expense {
+  border-right: 4px solid #dc2626;
+}
+
+.summary-card.card-net {
+  border-right: 4px solid var(--color-primary);
+}
+
+.summary-card.card-count {
+  border-right: 4px solid #8b5cf6;
+}
+
+.code-op-number {
+  font-family: var(--font-family-mono, monospace);
+  background-color: var(--color-bg-main);
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+}
+
+.badge-op-type {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+}
+
+.badge-op-income {
+  background-color: rgba(22, 163, 74, 0.15);
+  color: #16a34a;
+}
+
+.badge-op-expense {
+  background-color: rgba(220, 38, 38, 0.15);
+  color: #dc2626;
+}
+
+/* -------------------------------------------------------------------------- */
+/* تنسيقات شاشة إدارة المستخدمين - Phase 1 V1.1.0 User Management              */
+/* -------------------------------------------------------------------------- */
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.role-admin {
+  background-color: rgba(124, 58, 237, 0.15);
+  color: #7c3aed;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.role-accountant {
+  background-color: rgba(2, 132, 199, 0.15);
+  color: #0284c7;
+  border: 1px solid rgba(2, 132, 199, 0.3);
+}
+
+.role-treasurer {
+  background-color: rgba(217, 119, 6, 0.15);
+  color: #d97706;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.role-viewer {
+  background-color: rgba(100, 116, 139, 0.15);
+  color: #64748b;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+}
+
+.status-active {
+  background-color: rgba(22, 163, 74, 0.15);
+  color: #16a34a;
+}
+
+.status-inactive {
+  background-color: rgba(220, 38, 38, 0.15);
+  color: #dc2626;
+}
+
+.btn-toggle-activate {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+.btn-toggle-activate:hover {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.btn-toggle-deactivate {
+  background-color: rgba(217, 119, 6, 0.1);
+  color: #d97706;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.btn-toggle-deactivate:hover {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .role-admin {
+  background-color: rgba(167, 139, 250, 0.2);
+  color: #c4b5fd;
+}
+
+[data-theme="dark"] .role-accountant {
+  background-color: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+[data-theme="dark"] .role-treasurer {
+  background-color: rgba(251, 191, 36, 0.2);
+  color: #fde047;
+}
+
+[data-theme="dark"] .role-viewer {
+  background-color: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+}
+
+.amount-income {
+  color: #16a34a;
+}
+
+.amount-expense {
+  color: #dc2626;
+}
+
+/* -------------------------------------------------------------------------- */
+/* التجاوب والشاشات الصغيرة - Responsive Media Queries                        */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    border-left: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-sm);
+  }
+
+  .sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--spacing-xs);
+  }
+
+  .nav-item-btn {
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    justify-content: center;
+  }
+
+  .dashboard-main-content {
+    padding: var(--spacing-md);
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .app-header {
+    padding: var(--spacing-sm);
+  }
+
+  .toast-notification {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* تنسيقات شريط التصفية الزمني للوحة المؤشرات التنفيذية                      */
+/* -------------------------------------------------------------------------- */
+.time-filter-bar .filter-btn {
+  transition: all 0.2s ease-in-out;
+  color: var(--color-text);
+  background: transparent;
+  font-weight: 600;
+}
+
+.time-filter-bar .filter-btn:hover {
+  background-color: var(--color-border);
+}
+
+.time-filter-bar .filter-btn.active {
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* -------------------------------------------------------------------------- */
+/* تنسيقات قائمة نتائج البحث الذكي المنسدلة (Smart Search Dropdown)          */
+/* -------------------------------------------------------------------------- */
+#smart-search-results-dropdown,
+.search-results-dropdown {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: var(--text-main, #0f172a) !important;
+}
+
+.search-results-dropdown .search-result-item {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+}
+
+.search-results-dropdown .search-result-item:hover {
+  background-color: #f1f5f9 !important;
+  background: #f1f5f9 !important;
+}
+
