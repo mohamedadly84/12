@@ -37,14 +37,74 @@ export const JobFileService = {
     let local = await StorageManager.getAllFromStore(DB_CONSTANTS.STORES.JOB_FILES).catch(() => []);
     try {
       const list = await ApiClient.getJobFiles();
-      if (Array.isArray(list) && list.length > 0) {
-        // تحديث التخزين المحلي
-        for (const job of list) {
+      if (Array.isArray(list)) {
+        const localMapById = new Map();
+        const localMapByFileNumber = new Map();
+        local.forEach(l => {
+          if (l.id) localMapById.set(Number(l.id), l);
+          if (l.fileNumber) localMapByFileNumber.set(l.fileNumber.trim().toLowerCase(), l);
+        });
+
+        const mergedList = [];
+        const serverFileNums = new Set();
+        const serverIds = new Set();
+
+        for (const serverJob of list) {
+          const fileNumKey = (serverJob.fileNumber || '').trim().toLowerCase();
+          const localMatch = localMapById.get(Number(serverJob.id)) || localMapByFileNumber.get(fileNumKey);
+
+          const finalJobStatement = (
+            serverJob.jobStatement ||
+            serverJob.statement ||
+            (localMatch ? (localMatch.jobStatement || localMatch.statement) : '') ||
+            ''
+          ).trim();
+
+          const finalOpenDate = serverJob.openDate || (localMatch ? localMatch.openDate : '') || '';
+
+          const mergedJob = {
+            ...serverJob,
+            jobStatement: finalJobStatement,
+            statement: finalJobStatement,
+            openDate: finalOpenDate
+          };
+
+          mergedList.push(mergedJob);
+          if (fileNumKey) serverFileNums.add(fileNumKey);
+          serverIds.add(Number(serverJob.id));
+
+          // إذا كان الخادم يفتقر لبيان الأعمال وموجود محلياً، نحدث الخادم
+          if (!serverJob.jobStatement && finalJobStatement) {
+            ApiClient.updateJobFile(serverJob.id, mergedJob).catch(() => {});
+          }
+        }
+
+        // مزامنة السجلات الموجودة محلياً فقط إلى الخادم
+        for (const localJob of local) {
+          const localFileNumKey = (localJob.fileNumber || '').trim().toLowerCase();
+          if (!serverIds.has(Number(localJob.id)) && (!localFileNumKey || !serverFileNums.has(localFileNumKey))) {
+            try {
+              const created = await ApiClient.createJobFile(localJob);
+              if (created && created.id) {
+                mergedList.push(created);
+                serverIds.add(Number(created.id));
+                if (localFileNumKey) serverFileNums.add(localFileNumKey);
+              } else {
+                mergedList.push(localJob);
+              }
+            } catch (err) {
+              mergedList.push(localJob);
+            }
+          }
+        }
+
+        // تحديث التخزين المحلي IndexedDB
+        for (const job of mergedList) {
           await StorageManager.updateRecord(DB_CONSTANTS.STORES.JOB_FILES, job).catch(() => {
             StorageManager.addRecord(DB_CONSTANTS.STORES.JOB_FILES, job).catch(() => {});
           });
         }
-        return list.sort((a, b) => new Date(b.openDate || b.createdAt) - new Date(a.openDate || a.createdAt));
+        return mergedList.sort((a, b) => new Date(b.openDate || b.createdAt) - new Date(a.openDate || a.createdAt));
       }
     } catch (e) {
       console.warn('[JobFileService] تعذر الجلب من الخادم، استخدام التخزين المحلي:', e.message);
@@ -135,8 +195,14 @@ export const JobFileService = {
     try {
       const serverCreated = await ApiClient.createJobFile(newRecord);
       if (serverCreated && serverCreated.id) {
-        await StorageManager.addRecord(DB_CONSTANTS.STORES.JOB_FILES, serverCreated).catch(() => {});
-        return serverCreated;
+        const finalRecord = {
+          ...newRecord,
+          ...serverCreated,
+          jobStatement: serverCreated.jobStatement || serverCreated.statement || newRecord.jobStatement,
+          statement: serverCreated.statement || serverCreated.jobStatement || newRecord.jobStatement
+        };
+        await StorageManager.addRecord(DB_CONSTANTS.STORES.JOB_FILES, finalRecord).catch(() => {});
+        return finalRecord;
       }
     } catch (e) {
       console.warn('[JobFileService] تعذر الإضافة عبر الخادم، الحفظ المحلي:', e.message);
@@ -204,8 +270,14 @@ export const JobFileService = {
     try {
       const serverUpdated = await ApiClient.updateJobFile(numId, updatedRecord);
       if (serverUpdated) {
-        await StorageManager.updateRecord(DB_CONSTANTS.STORES.JOB_FILES, serverUpdated).catch(() => {});
-        return serverUpdated;
+        const finalRecord = {
+          ...updatedRecord,
+          ...serverUpdated,
+          jobStatement: serverUpdated.jobStatement || serverUpdated.statement || updatedRecord.jobStatement,
+          statement: serverUpdated.statement || serverUpdated.jobStatement || updatedRecord.jobStatement
+        };
+        await StorageManager.updateRecord(DB_CONSTANTS.STORES.JOB_FILES, finalRecord).catch(() => {});
+        return finalRecord;
       }
     } catch (e) {
       console.warn('[JobFileService] تعذر التعديل عبر الخادم، التعديل المحلي:', e.message);

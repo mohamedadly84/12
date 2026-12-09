@@ -27,41 +27,97 @@
 import { DB_CONSTANTS } from './constants.js';
 import { StorageManager } from './storage.js';
 import { MESSAGES } from './messages.js';
+import { ApiClient } from './apiClient.js';
 
 const LAST_BACKUP_KEY = 'treasury_last_backup_timestamp';
 
 export const BackupService = {
   /**
-   * تجهيز بيانات النسخة الاحتياطية الكاملة واسم الملف
+   * تجهيز بيانات النسخة الاحتياطية الكاملة والشاملة لكافة بيانات البرنامج واسم الملف
    * @returns {Promise<Object>} { jsonString, filename, createdAt }
    */
   async generateBackupData() {
     const now = new Date();
     const isoDate = now.toISOString();
 
-    // 1. قراءة البيانات من كافة الـ Object Stores
-    const storeNames = Object.values(DB_CONSTANTS.STORES);
-    const storeEntries = await Promise.all(
-      storeNames.map(async (storeName) => {
-        const items = await StorageManager.getAllFromStore(storeName);
-        return [storeName, items];
-      })
-    );
+    let backupPayload = null;
+    try {
+      backupPayload = await ApiClient.getBackup();
+    } catch (err) {
+      console.warn('[BackupService] جاري تجميع النسخة الاحتياطية مباشرة من الخدمات:', err.message);
+    }
 
-    const dataObj = Object.fromEntries(storeEntries);
+    if (!backupPayload || !backupPayload.data) {
+      // استخراج كافة البيانات عبر واجهات ApiClient لضمان شمولية كل سجلات البرنامج
+      const [
+        cityAuthorities,
+        areas,
+        landParcels,
+        jobFiles,
+        clients,
+        incomes,
+        expenses,
+        employees,
+        categories,
+        users,
+        settings,
+        auditLogs
+      ] = await Promise.all([
+        ApiClient.getCityAuthorities().catch(() => []),
+        ApiClient.getAreas().catch(() => []),
+        ApiClient.getLandParcels().catch(() => []),
+        ApiClient.getJobFiles().catch(() => []),
+        ApiClient.getClients().catch(() => []),
+        ApiClient.getIncomes().catch(() => []),
+        ApiClient.getExpenses().catch(() => []),
+        ApiClient.getEmployees().catch(() => []),
+        ApiClient.getCategories().catch(() => []),
+        ApiClient.getUsers().catch(() => []),
+        ApiClient.getSettings().catch(() => ({})),
+        ApiClient.getAuditLogs().catch(() => [])
+      ]);
 
-    // 2. بناء الميتابايانات والبيانات بالتنسيق المطلوب
-    const backupPayload = {
-      metadata: {
-        applicationName: 'برنامج إدارة الخزينة',
-        version: 'V1.1.0 Stable',
-        developer: 'أ/ محمد عدلي',
-        createdAt: isoDate
-      },
-      data: dataObj
-    };
+      backupPayload = {
+        metadata: {
+          applicationName: 'برنامج إدارة الخزينة',
+          version: 'V1.1.0 Stable',
+          developer: 'أ/ محمد عدلي',
+          createdAt: isoDate,
+          counts: {
+            cityAuthorities: cityAuthorities.length,
+            areas: areas.length,
+            landParcels: landParcels.length,
+            jobFiles: jobFiles.length,
+            clients: clients.length,
+            incomes: incomes.length,
+            expenses: expenses.length,
+            employees: employees.length,
+            categories: categories.length,
+            users: users.length,
+            auditLogs: auditLogs.length
+          }
+        },
+        data: {
+          city_authorities: cityAuthorities,
+          areas,
+          land_parcels: landParcels,
+          job_files: jobFiles,
+          clients,
+          incomes,
+          expenses,
+          employees,
+          categories,
+          users,
+          settings,
+          audit_logs: auditLogs,
+          cityAuthorities,
+          landParcels,
+          jobFiles
+        }
+      };
+    }
 
-    // 3. بناء اسم الملف بتنسيق Treasury_Backup_YYYY-MM-DD_HH-mm-ss.json
+    // بناء اسم الملف بتنسيق Treasury_Backup_YYYY-MM-DD_HH-mm-ss.json
     const year = now.getFullYear();
     const month = String(now.getMonth() + 1).padStart(2, '0');
     const day = String(now.getDate()).padStart(2, '0');
@@ -72,7 +128,7 @@ export const BackupService = {
     const filename = `Treasury_Backup_${year}-${month}-${day}_${hours}-${minutes}-${seconds}.json`;
     const jsonString = JSON.stringify(backupPayload, null, 2);
 
-    // 4. حفظ تاريخ النسخة الاحتياطية
+    // حفظ تاريخ النسخة الاحتياطية
     this.saveLastBackupTimestamp(isoDate);
 
     return {
@@ -118,31 +174,18 @@ export const BackupService = {
   },
 
   /**
-   * استعادة البيانات من ملف النسخة الاحتياطية
+   * استعادة البيانات من ملف النسخة الاحتياطية وتحديث السيرفر المركزي
    * @param {Object} parsedData 
    * @returns {Promise<boolean>}
    */
   async restoreBackupData(parsedData) {
     // 1. إعادة التأكيد والتحقق قبل التنفيذ
     const validData = this.validateBackupData(parsedData);
-    const dataObj = validData.data || validData;
+    
+    // 2. إرسال النسخة الاحتياطية للخادم المركزي لاستعادة كافة البيانات
+    await ApiClient.restoreBackup(validData);
 
-    const stores = Object.values(DB_CONSTANTS.STORES);
-
-    // 2. حذف البيانات الحالية من جميع الجداول
-    for (const storeName of stores) {
-      await StorageManager.clearStore(storeName);
-    }
-
-    // 3. إضافة البيانات الجديدة المفرغة من الملف
-    for (const storeName of stores) {
-      const items = dataObj[storeName];
-      if (items && Array.isArray(items) && items.length > 0) {
-        await StorageManager.addBatchToStore(storeName, items);
-      }
-    }
-
-    // 4. تحديث تاريخ آخر استعادة / نسخة احتياطية
+    // 3. تحديث تاريخ آخر استعادة / نسخة احتياطية
     const restoreDate = validData.metadata?.createdAt || new Date().toISOString();
     this.saveLastBackupTimestamp(restoreDate);
 

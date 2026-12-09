@@ -52,7 +52,10 @@ export interface JobFileRecord {
   area_id?: number;
   land_parcel_id?: number;
   client_id?: number;
-  status?: 'OPEN' | 'CLOSED' | 'PENDING';
+  job_statement?: string;
+  statement?: string;
+  open_date?: string;
+  status?: 'OPEN' | 'CLOSED' | 'PENDING' | 'active' | string;
   notes?: string;
   created_at: string;
 }

@@ -24,6 +24,7 @@ export class CityAuthorityController {
     if (!existing) return errorResponse(res, 'NOT_FOUND', 404, 'جهاز المدينة غير موجود');
     const updated = { ...existing, ...req.body };
     db.cityAuthorities.set(id, updated);
+    db.saveToDisk();
     return successResponse(res, updated);
   }
 
@@ -33,6 +34,7 @@ export class CityAuthorityController {
     if (hasAreas) return errorResponse(res, 'REFERENCE_ERROR', 400, 'لا يمكن حذف جهاز مرتبطة به مناطق');
     const success = db.cityAuthorities.delete(id);
     if (!success) return errorResponse(res, 'NOT_FOUND', 404, 'غير موجود');
+    db.saveToDisk();
     return successResponse(res, { id });
   }
 }

@@ -25,7 +25,7 @@
             </div>
 
             <!-- شريط البحث الذكي الموحد (Smart Search Bar - Phase 7) -->
-            <div id="header-smart-search-wrapper" class="header-search-container" style="flex: 1; max-width: 480px; margin: 0 1rem; position: relative; display: none;">
+            <div id="header-smart-search-wrapper" class="header-search-container" style="flex: 1; max-width: 600px; margin: 0 1.5rem; position: relative; display: none;">
                 <div style="position: relative; display: flex; align-items: center;">
                     <span style="position: absolute; right: 0.75rem; font-size: 1rem; pointer-events: none; color: var(--text-muted);">🔍</span>
                     <input 
@@ -178,13 +178,19 @@
                     <div class="dashboard-page-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
                         <div class="dashboard-page-title">
                             <h2>📊 لوحة المؤشرات التنفيذية (Executive Dashboard)</h2>
-                            <p>الملخص الإحصائي المالي والتنفيذي V1.1.0 Stable</p>
+                            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 4px;">
+                                <p style="margin: 0;">الملخص الإحصائي المالي والتنفيذي V1.1.0 Stable</p>
+                                <span style="display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(37, 99, 235, 0.08); color: var(--color-primary); padding: 0.2rem 0.65rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; border: 1px solid rgba(37, 99, 235, 0.2);">
+                                    <span>📅</span>
+                                    <span class="live-page-datetime">--</span>
+                                </span>
+                            </div>
                         </div>
                         <!-- شريط المرشحات الزمنية -->
                         <div id="dash-filter-buttons" class="time-filter-bar" style="display: flex; align-items: center; gap: 0.5rem; background: var(--color-card-bg); padding: 0.35rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border); flex-wrap: wrap;">
-                            <button type="button" class="filter-btn" data-filter="today" style="padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: none; font-size: var(--font-size-xs); cursor: pointer;">اليوم</button>
+                            <button type="button" class="filter-btn active" data-filter="today" style="padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: none; font-size: var(--font-size-xs); cursor: pointer; background: var(--color-primary); color: white;">اليوم</button>
                             <button type="button" class="filter-btn" data-filter="week" style="padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: none; font-size: var(--font-size-xs); cursor: pointer;">هذا الأسبوع</button>
-                            <button type="button" class="filter-btn active" data-filter="month" style="padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: none; font-size: var(--font-size-xs); cursor: pointer; background: var(--color-primary); color: white;">هذا الشهر</button>
+                            <button type="button" class="filter-btn" data-filter="month" style="padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: none; font-size: var(--font-size-xs); cursor: pointer;">هذا الشهر</button>
                             <button type="button" class="filter-btn" data-filter="year" style="padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: none; font-size: var(--font-size-xs); cursor: pointer;">هذا العام</button>
                             <button type="button" class="filter-btn" data-filter="all" style="padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: none; font-size: var(--font-size-xs); cursor: pointer;">الكل</button>
                             <button type="button" class="filter-btn" data-filter="custom" style="padding: 0.35rem 0.75rem; border-radius: var(--radius-md); border: none; font-size: var(--font-size-xs); cursor: pointer;">فترة مخصصة 📅</button>
@@ -240,24 +246,6 @@
                             <div class="metric-info">
                                 <span class="metric-label">رصيد عهد الموظفين</span>
                                 <span class="metric-value" id="exec-employee-custody" style="color: #d97706; font-weight: bold;">0.00 ج.م</span>
-                            </div>
-                        </div>
-
-                        <!-- 5- صافي الربح -->
-                        <div class="metric-card">
-                            <div class="metric-icon-wrapper icon-balance">💵</div>
-                            <div class="metric-info">
-                                <span class="metric-label">صافي الربح</span>
-                                <span class="metric-value" id="exec-net-profit" style="color: #16a34a; font-weight: bold;">0.00 ج.م</span>
-                            </div>
-                        </div>
-
-                        <!-- 6- عدد ملفات الأعمال -->
-                        <div class="metric-card">
-                            <div class="metric-icon-wrapper" style="background-color: #e0f2fe; color: #0284c7;">📁</div>
-                            <div class="metric-info">
-                                <span class="metric-label">عدد ملفات الأعمال</span>
-                                <span class="metric-value" id="exec-job-files-count">0</span>
                             </div>
                         </div>
 

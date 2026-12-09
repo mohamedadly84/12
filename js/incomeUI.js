@@ -721,15 +721,40 @@ export const IncomeUI = {
       document.getElementById('voucher-header-title').textContent = 'إذن قبض إيراد جديد';
       document.getElementById('voucher-op-number').textContent = inc.operationNumber;
       document.getElementById('voucher-date').textContent = inc.date || '-';
-      document.getElementById('voucher-job-file').textContent = inc.jobFileNumber || '-';
+      let jobStatement = inc.jobStatement;
+      let jobFileNumber = inc.jobFileNumber;
+      let clientName = inc.clientName;
+      let clientPhone = inc.clientPhone;
+      let cityAuthorityName = inc.cityAuthorityName;
+      let areaName = inc.areaName;
+      let parcelNumber = inc.parcelNumber;
+
+      if (inc.jobFileId && (!jobStatement || jobStatement === 'بدون بيان' || jobStatement === 'إيراد عام')) {
+        try {
+          const directJob = await JobFileService.getById(inc.jobFileId);
+          if (directJob) {
+            jobFileNumber = directJob.fileNumber || jobFileNumber;
+            jobStatement = directJob.jobStatement || directJob.statement || jobStatement;
+            if (directJob.clientId && (!clientName || clientName === '-' || clientName === 'غير مسجل')) {
+              const directClient = await ClientService.getById(directJob.clientId);
+              if (directClient) {
+                clientName = directClient.name || clientName;
+                clientPhone = directClient.phone || clientPhone;
+              }
+            }
+          }
+        } catch (err) {}
+      }
+
+      document.getElementById('voucher-job-file').textContent = jobFileNumber || '-';
       document.getElementById('voucher-category').textContent = inc.categoryName || '-';
 
-      document.getElementById('voucher-city').textContent = inc.cityAuthorityName || '-';
-      document.getElementById('voucher-area').textContent = inc.areaName || '-';
-      document.getElementById('voucher-parcel').textContent = inc.parcelNumber || '-';
-      document.getElementById('voucher-client-name').textContent = inc.clientName || 'غير مسجل';
-      document.getElementById('voucher-client-phone').textContent = inc.clientPhone || 'غير مسجل';
-      document.getElementById('voucher-job-statement').textContent = inc.jobStatement || 'بدون بيان';
+      document.getElementById('voucher-city').textContent = cityAuthorityName || '-';
+      document.getElementById('voucher-area').textContent = areaName || '-';
+      document.getElementById('voucher-parcel').textContent = parcelNumber || '-';
+      document.getElementById('voucher-client-name').textContent = clientName || 'غير مسجل';
+      document.getElementById('voucher-client-phone').textContent = clientPhone || 'غير مسجل';
+      document.getElementById('voucher-job-statement').textContent = jobStatement || 'بدون بيان';
 
       document.getElementById('voucher-description').textContent = inc.description;
       document.getElementById('voucher-amount').textContent = DashboardManager.formatCurrency(inc.amount);

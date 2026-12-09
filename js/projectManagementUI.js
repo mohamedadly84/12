@@ -843,7 +843,7 @@ export const ProjectManagementUI = {
             <td>${Utils.escapeHtml(areasMap.get(item.areaId) || '—')}</td>
             <td style="text-align: center; font-weight: 600;">${Utils.escapeHtml(parcelsMap.get(item.landParcelId) || '—')}</td>
             <td style="font-weight: 600;">${Utils.escapeHtml(clientsMap.get(item.clientId) || '—')}</td>
-            <td>${Utils.escapeHtml(item.jobStatement)}</td>
+            <td>${Utils.escapeHtml(item.jobStatement || item.statement || '—')}</td>
             <td style="text-align: center; font-size: 0.85rem;">${Utils.escapeHtml(item.openDate || '—')}</td>
             <td style="text-align: center;">${statusBadge}</td>
             <td style="text-align: center;">
@@ -1134,7 +1134,7 @@ export const ProjectManagementUI = {
       document.getElementById('job-sum-parcel').textContent = parcel ? parcel.parcelNumber : '-';
       document.getElementById('job-sum-client').textContent = client ? client.name : '-';
       document.getElementById('job-sum-phone').textContent = client ? (client.phone || '-') : '-';
-      document.getElementById('job-sum-statement').textContent = job.jobStatement || '-';
+      document.getElementById('job-sum-statement').textContent = job.jobStatement || job.statement || '-';
 
       // جلب المعاملات المالية المربوطة بهذا الملف
       const allIncomes = await IncomeService.getAllIncomes();

@@ -25,6 +25,7 @@ export class SettingsController {
         updated_at: new Date().toISOString(),
       };
       db.settings.set(key, updatedRecord);
+      db.saveToDisk();
       return successResponse(res, updatedRecord, 'تم تحديث الإعدادات بنجاح');
     } catch (error: any) {
       return errorResponse(res, 'UPDATE_FAILED', 400, error.message);

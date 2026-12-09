@@ -61,7 +61,7 @@ export const DashboardManager = {
    * @param {string|null} endDate 
    * @returns {Promise<Object>}
    */
-  async loadExecutiveSummary(filter = 'month', startDate = null, endDate = null) {
+  async loadExecutiveSummary(filter = 'today', startDate = null, endDate = null) {
     try {
       const incomes = await StorageManager.getAllFromStore(DB_CONSTANTS.STORES.INCOMES).catch(() => []);
       const expenses = await StorageManager.getAllFromStore(DB_CONSTANTS.STORES.EXPENSES).catch(() => []);

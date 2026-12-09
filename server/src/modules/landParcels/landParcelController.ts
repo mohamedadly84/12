@@ -31,6 +31,7 @@ export class LandParcelController {
     if (!existing) return errorResponse(res, 'NOT_FOUND', 404, 'قطعة الأرض غير موجودة');
     const updated = { ...existing, ...req.body };
     db.landParcels.set(id, updated);
+    db.saveToDisk();
     return successResponse(res, updated);
   }
 
@@ -38,6 +39,7 @@ export class LandParcelController {
     const id = parseInt(req.params.id, 10);
     const success = db.landParcels.delete(id);
     if (!success) return errorResponse(res, 'NOT_FOUND', 404, 'غير موجودة');
+    db.saveToDisk();
     return successResponse(res, { id });
   }
 }

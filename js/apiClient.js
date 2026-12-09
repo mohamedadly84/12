@@ -89,6 +89,14 @@ export const ApiClient = {
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
+
+    try {
+      const sessionData = localStorage.getItem('treasury_current_session');
+      if (sessionData) {
+        headers['X-User-Data'] = encodeURIComponent(sessionData);
+      }
+    } catch (_) {}
+
     return headers;
   },
 
@@ -110,12 +118,9 @@ export const ApiClient = {
 
     try {
       const response = await fetch(url, config);
-      const json = await response.json();
+      const json = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        if (response.status === 401) {
-          this.clearToken();
-        }
         const errorMsg = json.message || json.error || `خطأ في الاتصال بالخادم (${response.status})`;
         const error = new Error(errorMsg);
         error.status = response.status;
@@ -126,7 +131,7 @@ export const ApiClient = {
       return json.data !== undefined ? json.data : json;
     } catch (err) {
       if (err.name === 'TypeError' && err.message.includes('fetch')) {
-        console.warn('[ApiClient] الخادم غير متاح، استخدام الوضع المحلي.');
+        console.warn('[ApiClient] الخادم غير متاح حالياً.');
       }
       throw err;
     }
@@ -657,20 +662,27 @@ export const ApiClient = {
   // --- Job Files Operations ---
   async getJobFiles() {
     const list = await this.request('/job-files');
-    return list.map(j => ({
-      id: j.id,
-      fileNumber: j.file_number,
-      cityAuthorityId: j.city_authority_id,
-      areaId: j.area_id,
-      landParcelId: j.land_parcel_id,
-      clientId: j.client_id,
-      status: j.status || 'OPEN',
-      notes: j.notes || '',
-      createdAt: j.created_at
-    }));
+    return list.map(j => {
+      const stmt = j.job_statement || j.statement || j.jobStatement || '';
+      return {
+        id: j.id,
+        fileNumber: j.file_number || j.fileNumber,
+        cityAuthorityId: j.city_authority_id || j.cityAuthorityId,
+        areaId: j.area_id || j.areaId,
+        landParcelId: j.land_parcel_id || j.landParcelId,
+        clientId: j.client_id || j.clientId,
+        jobStatement: stmt,
+        statement: stmt,
+        openDate: j.open_date || j.openDate || (j.created_at ? j.created_at.split('T')[0] : ''),
+        status: j.status || 'OPEN',
+        notes: j.notes || '',
+        createdAt: j.created_at || j.createdAt
+      };
+    });
   },
 
   async createJobFile(data) {
+    const stmt = (data.jobStatement || data.statement || '').trim();
     const created = await this.request('/job-files', {
       method: 'POST',
       body: JSON.stringify({
@@ -679,23 +691,31 @@ export const ApiClient = {
         area_id: data.areaId,
         land_parcel_id: data.landParcelId,
         client_id: data.clientId,
+        job_statement: stmt,
+        statement: stmt,
+        open_date: data.openDate,
         status: data.status || 'OPEN',
         notes: data.notes
       })
     });
+    const finalStmt = created.job_statement || created.statement || created.jobStatement || stmt;
     return {
       id: created.id,
-      fileNumber: created.file_number,
-      cityAuthorityId: created.city_authority_id,
-      areaId: created.area_id,
-      landParcelId: created.land_parcel_id,
-      clientId: created.client_id,
+      fileNumber: created.file_number || created.fileNumber,
+      cityAuthorityId: created.city_authority_id || created.cityAuthorityId,
+      areaId: created.area_id || created.areaId,
+      landParcelId: created.land_parcel_id || created.landParcelId,
+      clientId: created.client_id || created.clientId,
+      jobStatement: finalStmt,
+      statement: finalStmt,
+      openDate: created.open_date || created.openDate || data.openDate,
       status: created.status || 'OPEN',
       notes: created.notes || ''
     };
   },
 
   async updateJobFile(id, data) {
+    const stmt = (data.jobStatement || data.statement || '').trim();
     const updated = await this.request(`/job-files/${id}`, {
       method: 'PUT',
       body: JSON.stringify({
@@ -704,17 +724,24 @@ export const ApiClient = {
         area_id: data.areaId,
         land_parcel_id: data.landParcelId,
         client_id: data.clientId,
+        job_statement: stmt,
+        statement: stmt,
+        open_date: data.openDate,
         status: data.status,
         notes: data.notes
       })
     });
+    const finalStmt = updated.job_statement || updated.statement || updated.jobStatement || stmt;
     return {
       id: updated.id,
-      fileNumber: updated.file_number,
-      cityAuthorityId: updated.city_authority_id,
-      areaId: updated.area_id,
-      landParcelId: updated.land_parcel_id,
-      clientId: updated.client_id,
+      fileNumber: updated.file_number || updated.fileNumber,
+      cityAuthorityId: updated.city_authority_id || updated.cityAuthorityId,
+      areaId: updated.area_id || updated.areaId,
+      landParcelId: updated.land_parcel_id || updated.landParcelId,
+      clientId: updated.client_id || updated.clientId,
+      jobStatement: finalStmt,
+      statement: finalStmt,
+      openDate: updated.open_date || updated.openDate || data.openDate,
       status: updated.status || 'OPEN',
       notes: updated.notes || ''
     };
@@ -794,6 +821,18 @@ export const ApiClient = {
   // --- Audit Logs Operations ---
   async getAuditLogs() {
     return await this.request('/audit-logs');
+  },
+
+  // --- Backup & Restore Operations (النسخ الاحتياطي الشامل المركزي) ---
+  async getBackup() {
+    return await this.request('/backup');
+  },
+
+  async restoreBackup(backupData) {
+    return await this.request('/backup/restore', {
+      method: 'POST',
+      body: JSON.stringify(backupData)
+    });
   }
 };
 

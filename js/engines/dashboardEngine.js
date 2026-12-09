@@ -49,7 +49,7 @@ export const DashboardEngine = {
    * @param {string|null} endDate 
    * @returns {Object}
    */
-  calculateExecutiveSummary(incomes = [], expenses = [], jobFiles = [], clients = [], parcels = [], filter = 'month', startDate = null, endDate = null) {
+  calculateExecutiveSummary(incomes = [], expenses = [], jobFiles = [], clients = [], parcels = [], filter = 'today', startDate = null, endDate = null) {
     let filteredIncomes = incomes;
     let filteredExpenses = expenses;
 

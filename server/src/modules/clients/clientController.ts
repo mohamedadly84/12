@@ -24,6 +24,7 @@ export class ClientController {
     if (!existing) return errorResponse(res, 'NOT_FOUND', 404, 'العميل غير موجود');
     const updated = { ...existing, ...req.body };
     db.clients.set(id, updated);
+    db.saveToDisk();
     return successResponse(res, updated);
   }
 
@@ -31,6 +32,7 @@ export class ClientController {
     const id = parseInt(req.params.id, 10);
     const success = db.clients.delete(id);
     if (!success) return errorResponse(res, 'NOT_FOUND', 404, 'العميل غير موجود');
+    db.saveToDisk();
     return successResponse(res, { id });
   }
 }

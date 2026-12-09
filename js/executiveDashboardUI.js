@@ -18,7 +18,7 @@
 import { DashboardManager } from './dashboard.js';
 
 export const ExecutiveDashboardUI = {
-  currentFilter: 'month',
+  currentFilter: 'today',
   startDate: null,
   endDate: null,
 

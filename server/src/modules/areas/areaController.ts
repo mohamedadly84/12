@@ -24,6 +24,7 @@ export class AreaController {
     if (!existing) return errorResponse(res, 'NOT_FOUND', 404, 'المنطقة غير موجودة');
     const updated = { ...existing, ...req.body };
     db.areas.set(id, updated);
+    db.saveToDisk();
     return successResponse(res, updated);
   }
 
@@ -33,6 +34,7 @@ export class AreaController {
     if (hasParcels) return errorResponse(res, 'REFERENCE_ERROR', 400, 'لا يمكن حذف منطقة مرتبطة بها قطع أراضي');
     const success = db.areas.delete(id);
     if (!success) return errorResponse(res, 'NOT_FOUND', 404, 'غير موجودة');
+    db.saveToDisk();
     return successResponse(res, { id });
   }
 }

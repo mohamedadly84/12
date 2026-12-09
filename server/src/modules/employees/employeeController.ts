@@ -24,6 +24,7 @@ export class EmployeeController {
     if (!existing) return errorResponse(res, 'NOT_FOUND', 404, 'الموظف غير موجود');
     const updated = { ...existing, ...req.body };
     db.employees.set(id, updated);
+    db.saveToDisk();
     return successResponse(res, updated);
   }
 
@@ -31,6 +32,7 @@ export class EmployeeController {
     const id = parseInt(req.params.id, 10);
     const success = db.employees.delete(id);
     if (!success) return errorResponse(res, 'NOT_FOUND', 404, 'الموظف غير موجود');
+    db.saveToDisk();
     return successResponse(res, { id });
   }
 }

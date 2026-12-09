@@ -12,13 +12,155 @@
         "created_at": "2026-09-08T12:21:33.213Z",
         "updated_at": "2026-09-08T12:21:33.214Z"
       }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "username": "accountant1",
+        "password_hash": "3c6d952fb580f9b84319ce6474575a28104ad43f1b3c53a982058a9fd99dd5bd",
+        "salt": "b928281ca925d9eed260cffd3752472f",
+        "role": "ACCOUNTANT",
+        "active": true,
+        "created_at": "2026-09-09T15:40:33.546Z",
+        "updated_at": "2026-09-09T15:40:33.546Z"
+      }
     ]
   ],
-  "cityAuthorities": [],
-  "areas": [],
-  "landParcels": [],
-  "clients": [],
-  "jobFiles": [],
+  "cityAuthorities": [
+    [
+      1,
+      {
+        "id": 1,
+        "name": "مدينة 6 أكتوبر",
+        "status": "active",
+        "notes": "جهاز 6 أكتوبر",
+        "created_at": "2026-09-09T15:35:27.020Z"
+      }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "name": "مدينة القاهرة الجديدة",
+        "status": "active",
+        "notes": "جهاز القاهرة الجديدة",
+        "created_at": "2026-09-09T15:40:31.442Z"
+      }
+    ],
+    [
+      3,
+      {
+        "id": 3,
+        "name": "جهاز مدينة القاهرة الجديدة",
+        "created_at": "2026-09-10T09:28:35.162Z"
+      }
+    ]
+  ],
+  "areas": [
+    [
+      1,
+      {
+        "id": 1,
+        "city_authority_id": 2,
+        "name": "منطقة التجمع الخامس",
+        "status": "ACTIVE",
+        "created_at": "2026-09-09T15:40:38.970Z"
+      }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "city_authority_id": 3,
+        "name": "التجمع الخامس",
+        "created_at": "2026-09-10T09:28:35.163Z"
+      }
+    ],
+    [
+      3,
+      {
+        "id": 3,
+        "city_authority_id": 99999,
+        "name": "منطقة غير صالحة",
+        "created_at": "2026-09-10T09:28:35.163Z"
+      }
+    ]
+  ],
+  "landParcels": [
+    [
+      1,
+      {
+        "id": 1,
+        "area_id": 1,
+        "city_authority_id": 2,
+        "parcel_number": "قطعة 102",
+        "created_at": "2026-09-09T15:40:38.989Z"
+      }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "area_id": 2,
+        "city_authority_id": 3,
+        "parcel_number": "P-101",
+        "created_at": "2026-09-10T09:28:35.164Z"
+      }
+    ]
+  ],
+  "clients": [
+    [
+      1,
+      {
+        "id": 1,
+        "name": "أحمد إبراهيم",
+        "phone": "01012345678",
+        "created_at": "2026-09-09T15:40:39.016Z"
+      }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "name": "شركة العمران الحديثة",
+        "phone": "01000000000",
+        "created_at": "2026-09-10T09:28:35.164Z"
+      }
+    ]
+  ],
+  "jobFiles": [
+    [
+      1,
+      {
+        "id": 1,
+        "file_number": "JOB-VERIFY-1",
+        "job_statement": "بيان أعمال تجريبي معماري وإنشائي",
+        "statement": "بيان أعمال تجريبي معماري وإنشائي",
+        "open_date": "2026-09-09",
+        "status": "OPEN",
+        "notes": "",
+        "created_at": "2026-09-09T07:48:56.164Z"
+      }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "file_number": "JOB-2026-001",
+        "city_authority_id": 2,
+        "area_id": 1,
+        "land_parcel_id": 1,
+        "client_id": 1,
+        "job_statement": "أعمال تصميم فيلا سكنية",
+        "statement": "أعمال تصميم فيلا سكنية",
+        "open_date": "2026-09-09",
+        "status": "OPEN",
+        "notes": "",
+        "created_at": "2026-09-09T15:40:42.483Z"
+      }
+    ]
+  ],
   "employees": [],
   "categories": [
     [
@@ -109,6 +251,21 @@
         "statement": "دفعة استشارات هندسية",
         "created_at": "2026-09-08T12:21:36.912Z"
       }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "date": "2026-09-09",
+        "amount": 15000,
+        "vat_rate": 0.14,
+        "vat_amount": 2100,
+        "net_amount": 17100,
+        "category_id": 1,
+        "user_id": 1,
+        "job_file_id": 1,
+        "created_at": "2026-09-09T15:40:42.500Z"
+      }
     ]
   ],
   "expenses": [
@@ -128,6 +285,22 @@
         "is_advance": false,
         "statement": "مصاريف نقل ومعاينة",
         "created_at": "2026-09-08T12:21:36.918Z"
+      }
+    ],
+    [
+      2,
+      {
+        "id": 2,
+        "date": "2026-09-09",
+        "amount": 3500,
+        "vat_rate": 0.14,
+        "vat_amount": 490,
+        "net_amount": 3990,
+        "category_id": 4,
+        "user_id": 1,
+        "is_advance": false,
+        "statement": "سداد رسوم معاينة",
+        "created_at": "2026-09-09T15:40:42.518Z"
       }
     ]
   ],
@@ -154,6 +327,17 @@
           "closings": []
         },
         "updated_at": "2026-09-08T12:21:33.214Z"
+      }
+    ],
+    [
+      "company_info",
+      {
+        "key": "company_info",
+        "value": {
+          "name": "شركة بيت الخبرة للتصميمات الهندسية",
+          "logo": "/images/logo.jpg"
+        },
+        "updated_at": "2026-09-10T09:22:33.884Z"
       }
     ]
   ],
@@ -199,19 +383,243 @@
         "ip_address": "127.0.0.1",
         "timestamp": "2026-09-08T12:21:36.912Z"
       }
+    ],
+    [
+      3,
+      {
+        "id": 3,
+        "user_id": 1,
+        "username": "admin",
+        "action": "LOGIN",
+        "entity": "auth",
+        "details": {
+          "ip": "127.0.0.1"
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T07:48:56.144Z"
+      }
+    ],
+    [
+      4,
+      {
+        "id": 4,
+        "user_id": 1,
+        "username": "admin",
+        "action": "LOGIN",
+        "entity": "auth",
+        "details": {
+          "ip": "127.0.0.1"
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:35:20.126Z"
+      }
+    ],
+    [
+      5,
+      {
+        "id": 5,
+        "user_id": 1,
+        "username": "admin",
+        "action": "LOGIN",
+        "entity": "auth",
+        "details": {
+          "ip": "127.0.0.1"
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:35:21.982Z"
+      }
+    ],
+    [
+      6,
+      {
+        "id": 6,
+        "user_id": 1,
+        "username": "admin",
+        "action": "LOGIN",
+        "entity": "auth",
+        "details": {
+          "ip": "127.0.0.1"
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:35:27.002Z"
+      }
+    ],
+    [
+      7,
+      {
+        "id": 7,
+        "user_id": 1,
+        "username": "admin",
+        "action": "CREATE_CITY_AUTHORITY",
+        "entity": "city_authorities",
+        "details": {
+          "method": "POST",
+          "url": "/api/v1/city-authorities",
+          "params": {},
+          "query": {},
+          "body": {
+            "name": "مدينة القاهرة الجديدة",
+            "status": "active",
+            "notes": "جهاز القاهرة الجديدة"
+          }
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:40:31.442Z"
+      }
+    ],
+    [
+      8,
+      {
+        "id": 8,
+        "user_id": 1,
+        "username": "admin",
+        "action": "CREATE_USER",
+        "entity": "users",
+        "details": {
+          "method": "POST",
+          "url": "/api/v1/users",
+          "params": {},
+          "query": {},
+          "body": {
+            "username": "accountant1",
+            "password": "password123",
+            "role": "ACCOUNTANT"
+          }
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:40:33.547Z"
+      }
+    ],
+    [
+      9,
+      {
+        "id": 9,
+        "user_id": 1,
+        "username": "admin",
+        "action": "CREATE_AREA",
+        "entity": "areas",
+        "details": {
+          "method": "POST",
+          "url": "/api/v1/areas",
+          "params": {},
+          "query": {},
+          "body": {
+            "city_authority_id": 2,
+            "name": "منطقة التجمع الخامس"
+          }
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:40:38.971Z"
+      }
+    ],
+    [
+      10,
+      {
+        "id": 10,
+        "user_id": 1,
+        "username": "admin",
+        "action": "CREATE_LAND_PARCEL",
+        "entity": "land_parcels",
+        "details": {
+          "method": "POST",
+          "url": "/api/v1/land-parcels",
+          "params": {},
+          "query": {},
+          "body": {
+            "city_authority_id": 2,
+            "area_id": 1,
+            "parcel_number": "قطعة 102"
+          }
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:40:38.989Z"
+      }
+    ],
+    [
+      11,
+      {
+        "id": 11,
+        "user_id": 1,
+        "username": "admin",
+        "action": "CREATE_CLIENT",
+        "entity": "clients",
+        "details": {
+          "method": "POST",
+          "url": "/api/v1/clients",
+          "params": {},
+          "query": {},
+          "body": {
+            "name": "أحمد إبراهيم",
+            "phone": "01012345678"
+          }
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:40:39.017Z"
+      }
+    ],
+    [
+      12,
+      {
+        "id": 12,
+        "user_id": 1,
+        "username": "admin",
+        "action": "CREATE_JOB_FILE",
+        "entity": "job_files",
+        "details": {
+          "method": "POST",
+          "url": "/api/v1/job-files",
+          "params": {},
+          "query": {},
+          "body": {
+            "file_number": "JOB-2026-001",
+            "city_authority_id": 2,
+            "area_id": 1,
+            "land_parcel_id": 1,
+            "client_id": 1,
+            "job_statement": "أعمال تصميم فيلا سكنية"
+          }
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:40:42.483Z"
+      }
+    ],
+    [
+      13,
+      {
+        "id": 13,
+        "user_id": 1,
+        "username": "admin",
+        "action": "CREATE_INCOME",
+        "entity": "incomes",
+        "details": {
+          "method": "POST",
+          "url": "/api/v1/incomes",
+          "params": {},
+          "query": {},
+          "body": {
+            "date": "2026-09-09",
+            "amount": 15000,
+            "category_id": 1,
+            "job_file_id": 1,
+            "description": "دفعة تعاقد"
+          }
+        },
+        "ip_address": "127.0.0.1",
+        "timestamp": "2026-09-09T15:40:42.501Z"
+      }
     ]
   ],
   "sequences": {
-    "users": 2,
-    "cityAuthorities": 1,
-    "areas": 1,
-    "landParcels": 1,
-    "clients": 1,
-    "jobFiles": 1,
+    "users": 3,
+    "cityAuthorities": 4,
+    "areas": 4,
+    "landParcels": 3,
+    "clients": 3,
+    "jobFiles": 3,
     "employees": 1,
     "categories": 8,
-    "incomes": 2,
-    "expenses": 2,
-    "auditLogs": 3
+    "incomes": 3,
+    "expenses": 3,
+    "auditLogs": 14
   }
 }

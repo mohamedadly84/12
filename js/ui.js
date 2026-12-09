@@ -68,6 +68,9 @@ export const UIManager = {
     // تطبيق اسم وشعار الشركة على واجهة البرنامج
     this.applyCompanyInfoToUI();
 
+    // تشغيل عرض الوقت والتاريخ الحي المحدث لحظياً في صفحات البرنامج
+    this.initDateTimeDisplay();
+
     // توجيه الشاشة حسب وجود الجلسة وإخفاء/إظهار البحث تلقائياً
     if (SessionManager.currentUser) {
       this.switchView('dashboard');
@@ -117,6 +120,43 @@ export const UIManager = {
   },
 
   /**
+   * تهيئة وتحديث عرض الوقت والتاريخ الحي في صفحات البرنامج
+   */
+  initDateTimeDisplay() {
+    const updateDateTime = () => {
+      const now = new Date();
+      
+      // التنسيق العربي للتاريخ (مثال: الأربعاء، 9 سبتمبر 2026)
+      const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dateFormatted = now.toLocaleDateString('ar-EG', dateOptions);
+
+      // التنسيق العربي للوقت بنظام 12 ساعة (مثال: 02:45:10 م)
+      const timeFormatted = now.toLocaleTimeString('ar-EG', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+
+      const dateEl = document.getElementById('header-current-date');
+      const timeEl = document.getElementById('header-current-time');
+
+      if (dateEl) dateEl.textContent = dateFormatted;
+      if (timeEl) timeEl.textContent = timeFormatted;
+
+      // تحديث شارات الوقت والتاريخ في بقية صفحات البرنامج
+      document.querySelectorAll('.live-page-datetime').forEach(el => {
+        el.textContent = `${dateFormatted} | ${timeFormatted}`;
+      });
+    };
+
+    updateDateTime();
+    if (!this._dateTimeInterval) {
+      this._dateTimeInterval = setInterval(updateDateTime, 1000);
+    }
+  },
+
+  /**
    * التبديل بين شاشات التطبيق (View Switcher)
    * @param {string} viewId - اسم المكون الرئيسي المراد إظهاره ('login' | 'dashboard' | 'income')
    */
@@ -134,7 +174,7 @@ export const UIManager = {
     // إخفاء شريط البحث العلوي من صفحة تسجيل الدخول فقط والإبقاء عليه في بقية الشاشات
     const searchWrapper = document.getElementById('header-smart-search-wrapper');
     if (searchWrapper) {
-      searchWrapper.style.display = (viewId === 'login') ? 'none' : '';
+      searchWrapper.style.display = (viewId === 'login') ? 'none' : 'block';
     }
 
     const views = document.querySelectorAll('.view-section');

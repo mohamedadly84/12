@@ -31,6 +31,7 @@ export class CategoryController {
       ...(notes !== undefined && { notes }),
     };
     db.categories.set(id, updated);
+    db.saveToDisk();
     return successResponse(res, updated);
   }
 
@@ -44,6 +45,7 @@ export class CategoryController {
     }
     const success = db.categories.delete(id);
     if (!success) return errorResponse(res, 'NOT_FOUND', 404, 'التصنيف غير موجود');
+    db.saveToDisk();
     return successResponse(res, { id });
   }
 }

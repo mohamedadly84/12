@@ -12,6 +12,7 @@ import { JobFileController } from '../modules/jobFiles/jobFileController';
 import { EmployeeController } from '../modules/employees/employeeController';
 import { SettingsController } from '../modules/settings/settingsController';
 import { AuditLogController } from '../modules/auditLogs/auditLogController';
+import { BackupController } from '../modules/backup/backupController';
 
 import { authMiddleware, optionalAuthMiddleware } from '../middleware/authMiddleware';
 import { roleMiddleware } from '../middleware/roleMiddleware';
@@ -92,5 +93,9 @@ router.get('/audit-logs', authMiddleware, roleMiddleware(['ADMIN', 'ACCOUNTANT']
 // --- Settings Routes ---
 router.get('/settings', optionalAuthMiddleware, SettingsController.getSettings);
 router.put('/settings', authMiddleware, roleMiddleware(['ADMIN']), auditMiddleware('UPDATE_SETTINGS', 'settings'), SettingsController.updateSettings);
+
+// --- Backup & Restore Routes (Comprehensive full backup of all system and financial data) ---
+router.get('/backup', authMiddleware, roleMiddleware(['ADMIN', 'ACCOUNTANT']), BackupController.getBackup);
+router.post('/backup/restore', authMiddleware, roleMiddleware(['ADMIN', 'ACCOUNTANT']), auditMiddleware('RESTORE_BACKUP', 'system'), BackupController.restoreBackup);
 
 export default router;
